@@ -38,4 +38,4 @@ export const SITE_CONFIG = {
     }
   ]
 } as const;
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://girlsnightinclub.vercel.app').replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://girls-night-in-club.pages.dev').replace(/\/+$/, '');

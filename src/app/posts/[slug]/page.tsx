@@ -90,29 +90,43 @@ export default async function ArticlePage({ params }: Props) {
           <span>{post.readTime}</span>
         </div>
 
-        <Image
-          src={post.image}
-          alt={post.imageAlt}
-          width={1200}
-          height={800}
-          priority
-          style={{ width: "100%", height: "auto", borderRadius: "var(--radius)", marginBottom: "18px" }}
-        />
+        <div className="glance-bar" aria-label="At a glance">
+          {post.keyFacts.map((f, i) => (
+            <div key={i} className="fact-box">
+              <span>{f.label}</span>
+              <strong>{f.value}</strong>
+            </div>
+          ))}
+          <div className="fact-box">
+            <span>Category</span>
+            <strong>{post.category}</strong>
+          </div>
+          <div className="fact-box">
+            <span>Read time</span>
+            <strong>{post.readTime}</strong>
+          </div>
+          {post.checklist && post.checklist.length > 0 && (
+            <div className="fact-box">
+              <span>Checklist</span>
+              <strong>{post.checklist.length} steps</strong>
+            </div>
+          )}
+          <div className="fact-box">
+            <span>In this guide</span>
+            <strong>
+              {post.sections.length} sections · {post.faqs.length} FAQs
+            </strong>
+          </div>
+        </div>
+
+        <figure className="article-hero">
+          <Image src={post.image} alt={post.imageAlt} width={1200} height={800} priority />
+          <figcaption>{post.imageAlt}. Illustrative stock photo.</figcaption>
+        </figure>
 
         <div className="honesty-banner">
           <strong>Editorial Note:</strong> {post.honestyLabel}
         </div>
-
-        {post.keyFacts.length > 0 && (
-          <div className="facts-grid">
-            {post.keyFacts.map((f, i) => (
-              <div key={i} className="fact-box">
-                <span>{f.label}</span>
-                <strong>{f.value}</strong>
-              </div>
-            ))}
-          </div>
-        )}
 
         <SocialShare url={fullUrl} title={post.title} imageUrl={fullImg} />
 
@@ -199,6 +213,27 @@ export default async function ArticlePage({ params }: Props) {
                 </ul>
               )}
             </section>
+            {idx === 0 && related.length > 0 && (
+              <section className="photo-strip" aria-label="More nights to try">
+                <h2>More Nights to Try</h2>
+                <div className="photo-strip-grid">
+                  {related.slice(0, 3).map((rel) => (
+                    <figure key={rel.slug}>
+                      <Link href={`/${SITE_CONFIG.postRoute}/${rel.slug}`}>
+                        <Image src={rel.image} alt={rel.imageAlt} width={1200} height={800} />
+                      </Link>
+                      <figcaption>
+                        <Link href={`/${SITE_CONFIG.postRoute}/${rel.slug}`}>{rel.title}</Link>
+                        <span>
+                          {rel.category} · {rel.readTime}
+                          {rel.keyFacts[0] ? ` · ${rel.keyFacts[0].value}` : ""}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         ))}
 

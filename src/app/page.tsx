@@ -7,7 +7,42 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export default function HomePage() {
   const posts = getAllPosts();
   const featured = posts.slice(0, 6);
-  const heroPost = posts[0];
+  const bySlug = new Map(posts.map((p) => [p.slug, p]));
+  const heroMain = bySlug.get("funny-presentation-night-ideas") ?? posts[0];
+  const heroSide = ["craft-night-ideas-for-adults", "girls-night-snack-board-ideas"]
+    .map((s) => bySlug.get(s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const totalChecklistSteps = posts.reduce((n, p) => n + (p.checklist?.length ?? 0), 0);
+  const categoryTiles = SITE_CONFIG.categories.map((cat) => {
+    const inCat = posts.filter((p) => p.categorySlug === cat.slug);
+    return { ...cat, count: inCat.length, cover: inCat[0] };
+  });
+
+  const stats = [
+    { value: String(posts.length), label: "night-in guides" },
+    { value: String(SITE_CONFIG.categories.length), label: "themes to pick from" },
+    { value: String(totalChecklistSteps), label: "checklist steps inside" },
+    { value: "3–8", label: "friends per plan" },
+    { value: "30–45 min", label: "typical prep time" },
+  ];
+
+  const steps = [
+    {
+      n: "01",
+      title: "Pick a theme",
+      text: "Presentation night, craft night, sleepover, movie night — choose one of the six themes and one main activity everyone can join without pressure.",
+    },
+    {
+      n: "02",
+      title: "Prep supplies",
+      text: "Work the checklist 30–45 minutes ahead: snacks labelled for allergies, drinks station, throws and pillows out, TV casting tested.",
+    },
+    {
+      n: "03",
+      title: "Host the night",
+      text: "Follow the 2.5–3 hour flow in each guide — arrivals and snacks, the main activity, then a relaxed wind-down chat or movie.",
+    },
+  ];
 
   return (
     <>
@@ -16,63 +51,110 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
       />
 
-      <section className="hero">
+      <section className="hero hero-lively">
         <div className="wrap">
           <div className="hero-grid">
             <div>
               <p className="kicker">{SITE_CONFIG.niche}</p>
-              <h1>{SITE_CONFIG.heroTitle}</h1>
-              <p className="lede hero-lede">{SITE_CONFIG.heroSubtitle}</p>
+              <h1>
+                Girls&rsquo; night in, <em className="hero-accent">made cozy.</em>
+              </h1>
+              <p className="lede hero-lede">
+                Craft nights, funny presentation nights, adult sleepovers and snack boards —
+                real plans with supply lists, timings and checklists for 3–8 friends.
+                Alcohol-free friendly and allergy-aware, no big budget needed.
+              </p>
               <form action={`/${SITE_CONFIG.postRoute}`} method="get" className="search-row">
                 <input
                   type="search"
                   name="q"
-                  placeholder="Search guides, checklists, templates..."
+                  placeholder="Search craft night, sleepover, snack board..."
                   aria-label="Search guides"
                 />
                 <button type="submit" className="btn-primary">Search</button>
               </form>
+              <div className="hero-chips" aria-label="Popular themes">
+                {categoryTiles.slice(0, 4).map((cat) => (
+                  <Link key={cat.slug} href={`/category/${cat.slug}`} className="chip">
+                    {cat.name}
+                  </Link>
+                ))}
+              </div>
             </div>
 
-            {heroPost && (
-              <div className="card">
-                <Link href={`/${SITE_CONFIG.postRoute}/${heroPost.slug}`}>
-                  <Image
-                    src={heroPost.image}
-                    alt={heroPost.imageAlt}
-                    width={1200}
-                    height={800}
-                    priority
-                    style={{ width: "100%", height: "270px", objectFit: "cover" }}
-                  />
-                </Link>
-                <div className="card-body">
-                  <span className="card-cat">Featured • {heroPost.category}</span>
-                  <h3>
-                    <Link href={`/${SITE_CONFIG.postRoute}/${heroPost.slug}`}>{heroPost.title}</Link>
-                  </h3>
-                  <p>{heroPost.excerpt}</p>
-                </div>
+            <div className="hero-collage">
+              <Link href={`/${SITE_CONFIG.postRoute}/${heroMain.slug}`} className="hero-cover">
+                <Image
+                  src={heroMain.image}
+                  alt={heroMain.imageAlt}
+                  width={1200}
+                  height={800}
+                  priority
+                />
+                <span className="cover-label">
+                  {posts.length} cozy night-in guides · no big budget, no stress
+                </span>
+              </Link>
+              <div className="hero-collage-side">
+                {heroSide.map((post) => (
+                  <Link key={post.slug} href={`/${SITE_CONFIG.postRoute}/${post.slug}`}>
+                    <Image src={post.image} alt={post.imageAlt} width={1200} height={800} />
+                    <span>{post.category}</span>
+                  </Link>
+                ))}
               </div>
-            )}
+            </div>
           </div>
+
+          <dl className="stat-strip" aria-label="What is inside">
+            {stats.map((s) => (
+              <div key={s.label} className="stat">
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <h2>Browse by Category</h2>
+            <h2>Browse by Theme</h2>
             <Link href={`/${SITE_CONFIG.postRoute}`}>View all {posts.length} guides →</Link>
           </div>
-          <div className="grid-cats">
-            {SITE_CONFIG.categories.map((cat) => (
-              <Link key={cat.slug} href={`/category/${cat.slug}`} className="cat-tile">
-                <strong>{cat.name}</strong>
-                <span>Explore guides & checklists</span>
+          <div className="grid-cats grid-cats-photo">
+            {categoryTiles.map((cat) => (
+              <Link key={cat.slug} href={`/category/${cat.slug}`} className="cat-tile cat-tile-photo">
+                {cat.cover && (
+                  <Image src={cat.cover.image} alt={cat.cover.imageAlt} width={1200} height={800} />
+                )}
+                <span className="cat-tile-body">
+                  <strong>{cat.name}</strong>
+                  <span>
+                    {cat.count} {cat.count === 1 ? "guide" : "guides"} · checklists &amp; supply lists
+                  </span>
+                </span>
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section section-method">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>How Every Night Works</h2>
+          </div>
+          <ol className="method-grid">
+            {steps.map((step) => (
+              <li key={step.n} className="method-step">
+                <span className="method-n">{step.n}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -84,15 +166,9 @@ export default function HomePage() {
           </div>
           <div className="grid-3">
             {featured.map((post) => (
-              <article key={post.slug} className="card">
+              <article key={post.slug} className="card card-photo">
                 <Link href={`/${SITE_CONFIG.postRoute}/${post.slug}`}>
-                  <Image
-                    src={post.image}
-                    alt={post.imageAlt}
-                    width={1200}
-                    height={800}
-                    style={{ width: "100%", height: "190px", objectFit: "cover" }}
-                  />
+                  <Image src={post.image} alt={post.imageAlt} width={1200} height={800} />
                 </Link>
                 <div className="card-body">
                   <span className="card-cat">{post.category}</span>
@@ -100,7 +176,17 @@ export default function HomePage() {
                     <Link href={`/${SITE_CONFIG.postRoute}/${post.slug}`}>{post.title}</Link>
                   </h3>
                   <p>{post.excerpt}</p>
-                  <div className="card-meta">{post.readTime}</div>
+                  <div className="chip-row">
+                    <span className="chip chip-small">{post.readTime}</span>
+                    {post.keyFacts.slice(0, 2).map((f) => (
+                      <span key={f.label} className="chip chip-small">
+                        {f.label}: {f.value}
+                      </span>
+                    ))}
+                    {post.checklist && (
+                      <span className="chip chip-small">{post.checklist.length}-step checklist</span>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
@@ -112,7 +198,10 @@ export default function HomePage() {
         <div className="wrap">
           <div className="tool-box">
             <h2>About {SITE_CONFIG.brand}</h2>
-            <p style={{ color: "var(--muted)", marginBottom: "14px" }}>{SITE_CONFIG.aboutSummary}</p>
+            <p style={{ color: "var(--muted)", marginBottom: "14px" }}>
+              {SITE_CONFIG.aboutSummary} {SITE_CONFIG.honestyNote} Photos on this site are
+              illustrative stock images, not our own parties.
+            </p>
             <Link href="/about" className="btn-secondary">Read Editorial Standards</Link>
           </div>
         </div>
