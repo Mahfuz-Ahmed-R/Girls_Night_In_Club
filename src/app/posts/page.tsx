@@ -16,7 +16,7 @@ export default function PostsIndexPage() {
     <div className="wrap section">
       <h1>All {SITE_CONFIG.brand} Guides</h1>
       <p style={{ color: "var(--muted)", marginBottom: "24px" }}>
-        Filter by category or search by topic. Every guide includes complete steps, numbers, or printable templates on the page.
+        Filter by category or search by topic. Every guide includes a checklist, quantities and timings; some include a printable sheet, table, recipe or calculator.
       </p>
       <Explorer posts={posts} />
     </div>

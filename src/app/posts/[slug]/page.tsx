@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       section: post.category,
-      authors: [`${SITE_CONFIG.brand} Editorial Team`],
+      authors: [SITE_CONFIG.brand],
       images: [{ url: `${SITE_URL}${post.image}`, width: 1200, height: 800, alt: post.imageAlt }],
     },
     twitter: {
@@ -84,7 +84,7 @@ export default async function ArticlePage({ params }: Props) {
         <p className="standfirst">{post.intro}</p>
 
         <div className="meta-row">
-          <span>By {SITE_CONFIG.brand} Editorial Team</span>
+          <span>By {SITE_CONFIG.brand}</span>
           <span>Published: {post.publishedAt}</span>
           <span>Updated: {post.updatedAt}</span>
           <span>{post.readTime}</span>
@@ -213,6 +213,12 @@ export default async function ArticlePage({ params }: Props) {
                 </ul>
               )}
             </section>
+            {idx === Math.floor((post.sections.length - 1) / 2) && (
+              <figure className="article-hero">
+                <Image src={post.imageMiddle} alt={post.imageMiddleAlt} width={1200} height={800} />
+                <figcaption>{post.imageMiddleAlt}. Illustrative stock photo.</figcaption>
+              </figure>
+            )}
             {idx === 0 && related.length > 0 && (
               <section className="photo-strip" aria-label="More nights to try">
                 <h2>More Nights to Try</h2>
@@ -236,6 +242,11 @@ export default async function ArticlePage({ params }: Props) {
             )}
           </div>
         ))}
+
+        <figure className="article-hero">
+          <Image src={post.imageEnd} alt={post.imageEndAlt} width={1200} height={800} />
+          <figcaption>{post.imageEndAlt}. Illustrative stock photo.</figcaption>
+        </figure>
 
         {post.faqs.length > 0 && (
           <section className="tool-box" id="faq">

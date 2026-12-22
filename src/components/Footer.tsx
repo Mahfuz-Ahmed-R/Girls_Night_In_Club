@@ -12,7 +12,10 @@ export function Footer() {
               {SITE_CONFIG.tagline}
             </p>
             <p style={{ fontSize: "0.84rem", color: "var(--muted)" }}>
-              Pinterest: {SITE_CONFIG.pinterest}
+              Pinterest:{" "}
+              <a href="https://www.pinterest.com/girlsnightinclub/" target="_blank" rel="noopener noreferrer">
+                {SITE_CONFIG.pinterest}
+              </a>
             </p>
           </div>
 

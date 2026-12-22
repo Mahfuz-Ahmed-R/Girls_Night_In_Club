@@ -17,7 +17,7 @@ export function RecipeCard({ title, recipe }: { title: string; recipe: RecipeDat
     <section className="tool-box" id="recipe-card" aria-label="Recipe Card">
       <div className="tool-head">
         <div>
-          <h2>{title}</h2>
+          <h2>{recipe.title || title}</h2>
           <p style={{ margin: "4px 0 0", fontSize: "0.88rem", color: "var(--muted)" }}>
             Prep: {recipe.prepTime} • Cook: {recipe.cookTime} • Total: {recipe.totalTime} • Servings: {recipe.servings * scale}
           </p>

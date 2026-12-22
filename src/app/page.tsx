@@ -13,6 +13,7 @@ export default function HomePage() {
     .map((s) => bySlug.get(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const totalChecklistSteps = posts.reduce((n, p) => n + (p.checklist?.length ?? 0), 0);
+  const totalFaqs = posts.reduce((n, p) => n + p.faqs.length, 0);
   const categoryTiles = SITE_CONFIG.categories.map((cat) => {
     const inCat = posts.filter((p) => p.categorySlug === cat.slug);
     return { ...cat, count: inCat.length, cover: inCat[0] };
@@ -22,8 +23,8 @@ export default function HomePage() {
     { value: String(posts.length), label: "night-in guides" },
     { value: String(SITE_CONFIG.categories.length), label: "themes to pick from" },
     { value: String(totalChecklistSteps), label: "checklist steps inside" },
-    { value: "3–8", label: "friends per plan" },
-    { value: "30–45 min", label: "typical prep time" },
+    { value: String(totalFaqs), label: "questions answered" },
+    { value: "3", label: "photos in every guide" },
   ];
 
   const steps = [
@@ -35,12 +36,12 @@ export default function HomePage() {
     {
       n: "02",
       title: "Prep supplies",
-      text: "Work the checklist 30–45 minutes ahead: snacks labelled for allergies, drinks station, throws and pillows out, TV casting tested.",
+      text: "Work each guide's own checklist ahead of time: snacks labelled for allergies, drinks station ready, throws and pillows out, TV casting tested.",
     },
     {
       n: "03",
       title: "Host the night",
-      text: "Follow the 2.5–3 hour flow in each guide — arrivals and snacks, the main activity, then a relaxed wind-down chat or movie.",
+      text: "Follow the timed flow in each guide — arrivals and snacks, the main activity, then a relaxed wind-down. Sleepovers run to breakfast.",
     },
   ];
 
@@ -61,7 +62,7 @@ export default function HomePage() {
               </h1>
               <p className="lede hero-lede">
                 Craft nights, funny presentation nights, adult sleepovers and snack boards —
-                real plans with supply lists, timings and checklists for 3–8 friends.
+                real plans with supply lists, quantities, timings and checklists for small groups of friends.
                 Alcohol-free friendly and allergy-aware, no big budget needed.
               </p>
               <form action={`/${SITE_CONFIG.postRoute}`} method="get" className="search-row">

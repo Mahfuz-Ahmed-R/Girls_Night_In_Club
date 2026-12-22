@@ -48,7 +48,7 @@ export function articleJsonLd(post: Post) {
       mainEntityOfPage: url,
       author: {
         "@type": "Organization",
-        name: `${SITE_CONFIG.brand} Editorial Team`,
+        name: SITE_CONFIG.brand,
       },
       publisher: {
         "@type": "Organization",
@@ -62,10 +62,10 @@ export function articleJsonLd(post: Post) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Recipe",
-      name: post.title,
+      name: post.recipe.title || post.title,
       description: post.metaDescription,
       image: [`${SITE_URL}${post.image}`],
-      author: { "@type": "Organization", name: `${SITE_CONFIG.brand} Editorial Team` },
+      author: { "@type": "Organization", name: SITE_CONFIG.brand },
       recipeCategory: post.category,
       recipeYield: `${post.recipe.servings} servings`,
       recipeIngredient: post.recipe.ingredients.map(

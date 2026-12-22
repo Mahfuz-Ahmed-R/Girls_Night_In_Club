@@ -8,6 +8,7 @@ export interface PostSection {
 }
 
 export interface RecipeData {
+  title?: string;
   prepTime: string;
   cookTime: string;
   totalTime: string;
@@ -46,6 +47,10 @@ export interface Post {
   updatedAt: string;
   image: string;
   imageAlt: string;
+  imageMiddle: string;
+  imageMiddleAlt: string;
+  imageEnd: string;
+  imageEndAlt: string;
   excerpt: string;
   intro: string;
   honestyLabel: string;

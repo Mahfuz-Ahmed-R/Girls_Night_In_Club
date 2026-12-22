@@ -1,3 +1,2 @@
 # ads.txt for Girls Night In Club
-# Add your authorized AdSense publisher line below once approved on a custom domain.
-# Example: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# No authorized advertising sellers are listed for this site at this time.
