@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import { websiteJsonLd } from "@/lib/ld";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { CountUp, HeroSlideshow, StatText, type SlideItem } from "@/components/MotionPrimitives";
 
 export default function HomePage() {
   const posts = getAllPosts();
@@ -45,6 +46,17 @@ export default function HomePage() {
     },
   ];
 
+  const slides: SlideItem[] = [heroMain, ...heroSide, ...posts.slice(0, 4)]
+    .filter((p, i, arr) => p && arr.findIndex((x) => x.slug === p.slug) === i)
+    .slice(0, 4)
+    .map((p) => ({
+      src: p.image,
+      alt: p.imageAlt,
+      caption: `${p.title} · ${p.readTime}`,
+      href: `/${SITE_CONFIG.postRoute}/${p.slug}`,
+    }));
+  const marqueeText = posts.map((p) => p.title.toUpperCase()).join("  ·  ") + "  ·  ";
+
   return (
     <>
       <script
@@ -56,16 +68,18 @@ export default function HomePage() {
         <div className="wrap">
           <div className="hero-grid">
             <div>
-              <p className="kicker">{SITE_CONFIG.niche}</p>
-              <h1>
+              <p className="kicker fade-up" style={{ animationDelay: "0.05s" }}>
+                {SITE_CONFIG.niche} · <CountUp target={posts.length} /> guides
+              </p>
+              <h1 className="fade-up" style={{ animationDelay: "0.12s" }}>
                 Girls&rsquo; night in, <em className="hero-accent">made cozy.</em>
               </h1>
-              <p className="lede hero-lede">
+              <p className="lede hero-lede fade-up" style={{ animationDelay: "0.2s" }}>
                 Craft nights, funny presentation nights, adult sleepovers and snack boards —
                 real plans with supply lists, quantities, timings and checklists for small groups of friends.
                 Alcohol-free friendly and allergy-aware, no big budget needed.
               </p>
-              <form action={`/${SITE_CONFIG.postRoute}`} method="get" className="search-row">
+              <form action={`/${SITE_CONFIG.postRoute}`} method="get" className="search-row fade-up" style={{ animationDelay: "0.28s" }}>
                 <input
                   type="search"
                   name="q"
@@ -74,7 +88,7 @@ export default function HomePage() {
                 />
                 <button type="submit" className="btn-primary">Search</button>
               </form>
-              <div className="hero-chips" aria-label="Popular themes">
+              <div className="hero-chips fade-up" style={{ animationDelay: "0.34s" }} aria-label="Popular themes">
                 {categoryTiles.slice(0, 4).map((cat) => (
                   <Link key={cat.slug} href={`/category/${cat.slug}`} className="chip">
                     {cat.name}
@@ -83,40 +97,26 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="hero-collage">
-              <Link href={`/${SITE_CONFIG.postRoute}/${heroMain.slug}`} className="hero-cover">
-                <Image
-                  src={heroMain.image}
-                  alt={heroMain.imageAlt}
-                  width={1200}
-                  height={800}
-                  priority
-                />
-                <span className="cover-label">
-                  {posts.length} cozy night-in guides · no big budget, no stress
-                </span>
-              </Link>
-              <div className="hero-collage-side">
-                {heroSide.map((post) => (
-                  <Link key={post.slug} href={`/${SITE_CONFIG.postRoute}/${post.slug}`}>
-                    <Image src={post.image} alt={post.imageAlt} width={1200} height={800} />
-                    <span>{post.category}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <HeroSlideshow slides={slides} ariaLabel="Featured night-in guides" />
           </div>
 
-          <dl className="stat-strip" aria-label="What is inside">
+          <dl className="stat-strip fade-up" style={{ animationDelay: "0.38s" }} aria-label="What is inside">
             {stats.map((s) => (
               <div key={s.label} className="stat">
                 <dt>{s.label}</dt>
-                <dd>{s.value}</dd>
+                <dd><StatText value={s.value} /></dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
+
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          <span>{marqueeText}</span>
+          <span>{marqueeText}</span>
+        </div>
+      </div>
 
       <section className="section">
         <div className="wrap">

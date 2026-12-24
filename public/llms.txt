@@ -1,4 +1,4 @@
-# Girls Night In Club
+﻿# Girls Night In Club
 
 > Cozy girls' night in ideas: craft nights, presentation nights, adult sleepovers, and budget hosting.
 
@@ -26,3 +26,8 @@ Girls Night In Club shares cozy, budget-friendly hosting guides for craft nights
 - Presentation Night Rules: How to Host It Step by Step: /posts/presentation-night-rules
 - Cozy Hosting Checklist for a Small Apartment Night In: /posts/cozy-hosting-checklist
 - Birthday Girls Night Ideas at Home Without a Big Budget: /posts/birthday-girls-night-ideas
+
+## Sitemap & Feed
+- [XML Sitemap](https://girls-night-in-club.pages.dev/sitemap.xml)
+- [RSS Feed](https://girls-night-in-club.pages.dev/feed.xml)
+
